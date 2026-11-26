@@ -1,0 +1,87 @@
+# Baseline scenario — parameters derived from data/data.xlsx (sheet retro_data).
+# Regenerate by running: python -m src.runner
+meta:
+  project: restaurant-sim
+  baseline_version: "0.1.0"
+  note: >-
+    M/G/c FCFS terminating simulation. All fitted values below are reproducible
+    from the workbook; tests/test_config.py asserts they match a fresh refit.
+
+dataset:
+  path: data/data.xlsx
+  sheet: retro_data
+  filter_column: "filter_$"
+  filter_value: 1
+  prototype_path: data/Prototipe_Spreadsheet_Antrean_Orang3.xlsx
+  time_unit: minutes_since_midnight
+  n_records_raw: 173
+  n_records_included: 134
+  n_records_excluded: 39
+  first_order_clock: "11:32"
+  last_order_clock: "13:27"
+
+fitting:
+  service_distribution:
+    dist: lognorm
+    shape: 0.266188
+    loc: 0.0
+    scale: 21.227736
+    mean_min: 22.014925
+    sd_min: 6.144849
+    min_min: 15.0
+    median_min: 20.0
+    max_min: 38.0
+    ks_statistic: 0.163176
+    ks_pvalue: 0.001384
+    aic: 848.38579
+    selection_rule: lowest KS statistic, AIC as tie-break
+    alternatives:
+      gamma:
+        shape: 13.896339
+        scale: 1.584221
+        ks_statistic: 0.177940
+        aic: 853.67357
+      weibull_min:
+        shape: 3.799069
+        scale: 24.353608
+        ks_statistic: 0.197630
+        aic: 872.97440
+      expon:
+        scale: 22.014925
+        ks_statistic: 0.494070
+        aic: 1098.58113
+  arrival:
+    model: empirical_bootstrap
+    n_samples: 133
+    mean_inter_arrival_min: 0.864662
+    median_inter_arrival_min: 0.0
+    zero_inter_arrival_share: 0.6617
+    max_inter_arrival_min: 37.0
+  concurrency:
+    peak: 59
+    peak_time_min: 742.0
+    peak_clock: "12:22"
+    average: 22.692308
+    horizon_min: 130.0
+    offered_load_erlang: 25.652174
+    min_stable_servers: 27
+    n_servers_rule: peak concurrency of [ordertime, servicetime) intervals
+
+simulation:
+  n_servers: 59
+  n_customers: 134
+  seed: 20261126
+  replication: 1
+  discipline: FCFS
+  horizon: terminating (no warm-up, entire observed lunch window)
+
+outputs:
+  baseline_dir: outputs/baseline
+
+crosscheck:
+  prototype_mean_service_min: 5.0
+  prototype_distribution: exponential (assumption, not measured)
+  prototype_rows: 173
+  prototype_seed: 20261126
+  expected_mean_ratio: 4.402985
+  expected_ks_vs_prototype_expon: 0.9502

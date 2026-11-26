@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "project": "restaurant-sim",
+    "version": "0.1.0",
+    "generated_at": "2026-11-26T15:01:57+00:00",
+    "seed": 20261126,
+    "config_service_params": {
+      "dist": "lognorm",
+      "loc": 0.0,
+      "shape": 0.2661876072954205,
+      "scale": 21.2277363580481
+    }
+  },
+  "dataset": {
+    "n_records": 134,
+    "first_order_min": 692.0,
+    "last_order_min": 807.0,
+    "last_service_min": 822.0,
+    "span_order_min": 115.0,
+    "n_inter_arrivals": 133,
+    "mean_inter_arrival_min": 0.8646616541353384,
+    "median_inter_arrival_min": 0.0,
+    "zero_inter_arrival_share": 0.6616541353383458,
+    "mean_duration_min": 22.01492537313433,
+    "sd_duration_min": 6.144849392339842,
+    "min_duration_min": 15.0,
+    "max_duration_min": 38.0,
+    "raw_rows": 173,
+    "rows_after_cleaning": 173,
+    "rows_included": 134,
+    "rows_excluded_by_filter": 39,
+    "filter": "filter_$ == 1",
+    "path": "/home/hajimbut/restaurant-sim/data/data.xlsx",
+    "sheet": "retro_data"
+  },
+  "fitting": {
+    "n": 134,
+    "mean": 22.01492537313433,
+    "std": 6.144849392339842,
+    "min": 15.0,
+    "median": 20.0,
+    "max": 38.0,
+    "best": "lognorm",
+    "dist": "lognorm",
+    "shape": 0.2661876072954205,
+    "loc": 0.0,
+    "scale": 21.2277363580481,
+    "ks_statistic": 0.1631756411427857,
+    "ks_pvalue": 0.0013835248635275176,
+    "aic": 848.3857910907352,
+    "candidates": {
+      "gamma": {
+        "dist": "gamma",
+        "params": [
+          13.896342631377507,
+          0.0,
+          1.5842244220018953
+        ],
+        "loglik": -424.83678489231494,
+        "aic": 853.6735697846299,
+        "ks_statistic": 0.17793720875903835,
+        "ks_pvalue": 0.00034975200268403626,
+        "shape": 13.896342631377507,
+        "loc": 0.0,
+        "scale": 1.5842244220018953
+      },
+      "lognorm": {
+        "dist": "lognorm",
+        "params": [
+          0.2661876072954205,
+          0.0,
+          21.2277363580481
+        ],
+        "loglik": -422.1928955453676,
+        "aic": 848.3857910907352,
+        "ks_statistic": 0.1631756411427857,
+        "ks_pvalue": 0.0013835248635275176,
+        "shape": 0.2661876072954205,
+        "loc": 0.0,
+        "scale": 21.2277363580481
+      },
+      "weibull_min": {
+        "dist": "weibull_min",
+        "params": [
+          3.799071364783752,
+          0.0,
+          24.353612121325952
+        ],
+        "loglik": -434.4871999810207,
+        "aic": 872.9743999620414,
+        "ks_statistic": 0.19762701848887448,
+        "ks_pvalue": 4.621168770558155e-05,
+        "shape": 3.799071364783752,
+        "loc": 0.0,
+        "scale": 24.353612121325952
+      },
+      "expon": {
+        "dist": "expon",
+        "params": [
+          0.0,
+          22.01492537313433
+        ],
+        "loglik": -548.2905670173159,
+        "aic": 1098.5811340346318,
+        "ks_statistic": 0.4940694804186896,
+        "ks_pvalue": 1.0127977646530143e-30,
+        "loc": 0.0,
+        "scale": 22.01492537313433
+      }
+    }
+  },
+  "concurrency": {
+    "n_intervals": 134,
+    "peak": 59,
+    "peak_time_min": 742.0,
+    "peak_clock": "12:22",
+    "average": 22.692307692307693,
+    "horizon_min": 130.0,
+    "offered_load": 25.652173913043477,
+    "min_stable_servers": 27
+  },
+  "simulation": {
+    "configuration": {
+      "n_servers": 59,
+      "n_customers": 134,
+      "seed": 20261126,
+      "service_params": {
+        "dist": "lognorm",
+        "loc": 0.0,
+        "shape": 0.2661876072954205,
+        "scale": 21.2277363580481
+      },
+      "arrival_model": "empirical bootstrap of inter-arrival times"
+    },
+    "metrics": {
+      "n_customers": 134,
+      "n_servers": 59,
+      "mean_wait_min": 0.0,
+      "median_wait_min": 0.0,
+      "p95_wait_min": 0.0,
+      "max_wait_min": 0.0,
+      "pct_customers_waiting": 0.0,
+      "mean_service_min": 23.078719865194905,
+      "sd_service_min": 6.610183321901368,
+      "makespan_min": 153.06103311129883,
+      "throughput_per_hour": 52.52806567791613,
+      "utilization": 0.3424521222715214,
+      "busy_server_minutes": 3092.5484619361173,
+      "avg_in_system": 28.253731343283583,
+      "max_in_system": 54,
+      "max_in_system_observed": 54
+    }
+  },
+  "crosscheck": {
+    "available": true,
+    "prototype_path": "/home/hajimbut/restaurant-sim/data/Prototipe_Spreadsheet_Antrean_Orang3.xlsx",
+    "prototype_mean_service_min": 5.0,
+    "prototype_distribution": "exponential (explicit assumption, not measured)",
+    "prototype_rows": 173,
+    "prototype_seed": 20261126,
+    "prototype_uses_filter": false,
+    "fitted_mean_service_min": 22.01492537313433,
+    "fitted_distribution": "lognorm",
+    "mean_ratio_fitted_over_prototype": 4.402985074626866,
+    "ks_data_vs_prototype_expon": 0.950212931632136,
+    "flags": [
+      "prototype assumes mean service 5.00 min; data fits 22.01 min (ratio 4.40)",
+      "prototype uses 173 rows (unfiltered); baseline uses 134 rows (filter_$ == 1)",
+      "prototype fixed seed 20261126 is reused for the baseline"
+    ]
+  },
+  "capacity_note": "n_servers is set from the historical peak concurrency (59 at 12:22); this is a peak-staffing baseline, so low utilisation and near-zero waiting are expected. Stable minimum for this arrival rate is 27 servers (offered load 25.65 erlang).",
+  "warnings": [],
+  "outputs": {
+    "csv": "/home/hajimbut/restaurant-sim/outputs/baseline/baseline.csv",
+    "summary": "/home/hajimbut/restaurant-sim/outputs/baseline/summary.json",
+    "wait_plot": "/home/hajimbut/restaurant-sim/outputs/baseline/wait_time_distribution.png",
+    "concurrency_plot": "/home/hajimbut/restaurant-sim/outputs/baseline/system_concurrency.png"
+  }
+}
